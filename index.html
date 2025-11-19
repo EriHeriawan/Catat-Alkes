@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Alat Kesehatan</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .img-preview { width: 200px; border: 1px solid #ccc; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Form Pendataan Alat Kesehatan</h2>
+
+<div class="grid">
+  <div>
+    <label>Lokasi</label><br>
+    <input id="lokasi" type="text"><br><br>
+
+    <label>No Seri/Inv</label><br>
+    <input id="noSeri" type="text"><br><br>
+
+    <label>Merk Tipe (KFA)</label><br>
+    <select id="merkKFA">
+      <option>--Pilih--</option>
+      <option>ABN MAJESTIC</option>
+      <option>XYZ</option>
+    </select><br><br>
+
+    <label>Merk Alat</label><br>
+    <select id="merkAlat">
+      <option>ABN</option>
+    </select><br><br>
+
+    <label>Tipe Alat</label><br>
+    <select id="tipeAlat">
+      <option>ABN</option>
+    </select><br><br>
+
+    <label>Link Gambar</label><br>
+    <input id="linkGambar" type="text" oninput="previewImage()"><br>
+    <img id="preview" class="img-preview" src="no-thumbnail.png">
+  </div>
+
+  <div>
+    <label>Kondisi Alat</label><br>
+    <select id="kondisi">
+      <option>Baik</option>
+      <option>Rusak</option>
+      <option>Perbaikan</option>
+    </select><br><br>
+
+    <label>Distributor</label><br>
+    <input id="distributor" type="text"><br><br>
+
+    <label>PJ Pemeliharaan</label><br>
+    <select id="pj">
+      <option>Iprsrs / Upak</option>
+      <option>Vendor</option>
+    </select><br><br>
+
+    <label>No AKL/AKD</label><br>
+    <input id="noAKL" type="text"><br><br>
+
+    <label>Produk</label><br>
+    <select id="produk">
+      <option>--Pilih Produk--</option>
+    </select><br><br>
+
+    <label>Tahun Pengadaan</label><br>
+    <input id="tahun" type="number" value="2014"><br><br>
+
+    <label>Sumber Pendanaan</label><br>
+    <select id="sumber">
+      <option>JKN</option>
+      <option>APBD</option>
+      <option>Hibah</option>
+    </select><br><br>
+
+    <label>Harga Perolehan</label><br>
+    <input id="harga" type="number"><br><br>
+
+    <label>Keterangan</label><br>
+    <textarea id="ket"></textarea><br><br>
+
+    <button onclick="simpan()">Simpan</button>
+  </div>
+</div>
+
+<script>
+function previewImage() {
+  const link = document.getElementById("linkGambar").value;
+  document.getElementById("preview").src = link || "no-thumbnail.png";
+}
+
+function simpan() {
+  const data = {
+    lokasi: document.getElementById("lokasi").value,
+    noSeriInv: document.getElementById("noSeri").value,
+    merkKFA: document.getElementById("merkKFA").value,
+    merkAlat: document.getElementById("merkAlat").value,
+    tipeAlat: document.getElementById("tipeAlat").value,
+    linkGambar: document.getElementById("linkGambar").value,
+    kondisiAlat: document.getElementById("kondisi").value,
+    distributor: document.getElementById("distributor").value,
+    pjPemeliharaan: document.getElementById("pj").value,
+    noAKL: document.getElementById("noAKL").value,
+    produk: document.getElementById("produk").value,
+    tahunPengadaan: document.getElementById("tahun").value,
+    sumberDana: document.getElementById("sumber").value,
+    hargaPerolehan: document.getElementById("harga").value,
+    keterangan: document.getElementById("ket").value
+  };
+
+  fetch("http://localhost:3000/add", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(r => r.json())
+  .then(res => alert(res.message))
+  .catch(err => alert("Terjadi kesalahan"));
+}
+</script>
+
+</body>
+</html>
